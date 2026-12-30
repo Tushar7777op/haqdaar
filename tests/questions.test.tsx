@@ -472,6 +472,37 @@ describe("numeric entry", () => {
     expect(screen.getByRole("textbox")).toHaveProperty("value", "10000");
     expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
+
+  it.each(["₹2000", "₹ 2,000", "2000/-"])("reads %s as 2000 on the income question", (typed) => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: typed } });
+    expect((screen.getByRole("textbox") as HTMLInputElement).value.trim()).toBe("2000");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("keeps the cursor in its place when a sign is typed before a number", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    const income = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(income, { target: { value: "2000" } });
+
+    // The ₹ is put in front of the number, so the cursor is just after it.
+    fireEvent.change(income, { target: { value: "₹2000", selectionEnd: 1 } });
+    expect(income.value).toBe("2000");
+    expect(income.selectionEnd).toBe(0);
+  });
+
+  it("reads 60% as 60 on the disability percentage question", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("Yes"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "60%" } });
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "60");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+  });
 });
 
 describe("unreviewed-language label", () => {
