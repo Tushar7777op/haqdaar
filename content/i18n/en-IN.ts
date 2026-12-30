@@ -5,7 +5,7 @@ const messages: Record<MessageKey, string> = {
   "q.age.label": "How old are you?",
   "q.age.example": "For example: 67",
   "q.income.label": "About how much money does your household earn in a month?",
-  "q.income.example": "Count everyone who lives with you. For example: 2000 rupees",
+  "q.income.example": "Count everyone who lives with you. For example: ₹2000",
   "q.land.label": "How much farmland do you own, in acres?",
   "q.land.example": "1 hectare is about 2.47 acres. If you own no land, write 0. For example: 2",
   "q.land.unit": "acres",
